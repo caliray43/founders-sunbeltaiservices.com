@@ -83,15 +83,16 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- Video 1: Origin Story -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="aspect-video bg-slate-950 flex items-center justify-center relative border-b border-slate-800">
-            <!-- REPLACE THIS PLACEHOLDER WITH YOUR ORIGIN STORY VIDEO EMBED (YouTube/Vimeo/MP4) -->
-            <div class="text-center p-6">
-              <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">
-                &#9654;
-              </div>
-              <p class="font-bold text-white">Video 1: Why We Built a Private Email System</p>
-              <p class="text-xs text-slate-400 mt-1">Embed your Origin Story video URL here</p>
-            </div>
+          <div class="aspect-video bg-slate-950 relative border-b border-slate-800">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full h-full object-contain bg-slate-950"
+            >
+              <source src="videos/why_I_built_sovereign_mailer.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div class="p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Part 1 • Why We Built It</span>
@@ -104,15 +105,16 @@
 
         <!-- Video 2: Login & Platform Tour -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="aspect-video bg-slate-950 flex items-center justify-center relative border-b border-slate-800">
-            <!-- REPLACE THIS PLACEHOLDER WITH YOUR LOGIN / OVERVIEW VIDEO EMBED -->
-            <div class="text-center p-6">
-              <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">
-                &#9654;
-              </div>
-              <p class="font-bold text-white">Video 2: Secure Login &amp; Dashboard Walkthrough</p>
-              <p class="text-xs text-slate-400 mt-1">Embed your Login &amp; Tour video URL here</p>
-            </div>
+          <div class="aspect-video bg-slate-950 relative border-b border-slate-800">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full h-full object-contain bg-slate-950"
+            >
+              <source src="videos/login_complete_final.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div class="p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Part 2 • Inside the App</span>
@@ -123,8 +125,6 @@
           </div>
         </div>
       </div>
-
-      
     </div>
   </section>
 
