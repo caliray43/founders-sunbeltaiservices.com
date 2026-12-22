@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founding Member Onboarding Intake — Sunbelt AI Services LLC</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 font-bold text-white">
+        <img src="/images/SAIS_logo.png" alt="Sunbelt AI Services LLC" class="h-9 w-auto object-contain" />
+        <span>Sunbelt AI Services LLC</span>
+      </a>
+      <a href="/" class="text-sm text-amber-400 hover:underline">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Intro Banner -->
+    <div class="mb-8">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+        Payment Received • Step 2 of 2
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Complete Your 3-Minute Setup Intake</h1>
+      <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+        Thank you for claiming a Founding Member spot with <strong class="text-white">Sunbelt AI Services LLC</strong>. Please complete this form so we can verify your business entity, scrub your initial contact list, and deploy your private single-tenant server.
+      </p>
+    </div>
+
+    <!-- Confirmation State (Hidden until submitted) -->
+    <div id="confirmationBox" class="hidden bg-slate-900 border border-emerald-500/40 rounded-2xl p-8 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-extrabold text-2xl flex items-center justify-center mx-auto">
+        &#10003;
+      </div>
+      <h2 class="text-2xl font-bold text-white">Intake Form Submitted</h2>
+      <p class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+        We have received your onboarding details and will verify your entity and begin setup shortly. If you also need to send your CSV contact list separately, reply to your Stripe receipt or email it to
+        <a href="mailto:support@sunbeltaiservices.com" class="text-amber-400 hover:underline">support@sunbeltaiservices.com</a>.
+      </p>
+      <div class="pt-2">
+        <a href="/" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl transition">
+          Return to Homepage
+        </a>
+      </div>
+    </div>
+
+    <!-- Intake Form -->
+    <!-- REPLACE action="YOUR_FORM_ENDPOINT" WITH YOUR NODE/EXPRESS OR FORM SERVICE URL -->
+    <form
+      id="intakeForm"
+      action="YOUR_FORM_ENDPOINT"
+      method="POST"
+      enctype="multipart/form-data"
+      class="space-y-8"
+    >
+
+      <!-- SECTION 1: Tier & Payment Verification -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">1. Tier &amp; Payment Verification</h2>
+          <p class="text-xs text-slate-400 mt-1">Match these details to your Stripe receipt so we can prioritize your setup.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="tier" class="block text-sm font-medium text-slate-200 mb-1.5">Founding Tier Purchased <span class="text-amber-400">*</span></label>
+            <select
+              id="tier"
+              name="tier"
+              required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            >
+              <option value="">Select your tier...</option>
+              <option value="local_297">Local Business Founders — $297</option>
+              <option value="unlimited_797">Unlimited Power Founders — $797</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="checkoutEmail" class="block text-sm font-medium text-slate-200 mb-1.5">Stripe Checkout Email <span class="text-amber-400">*</span></label>
+            <input
+              type="email"
+              id="checkoutEmail"
+              name="checkout_email"
+              required
+              placeholder="you@yourbusiness.com"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Single-Entity & State Eligibility -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">2. Business Entity &amp; State/Territory Verification</h2>
+          <p class="text-xs text-slate-400 mt-1">Each Founding spot is anchored to one legal business entity in one U.S. state or territory.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-2">
+            <label for="businessName" class="block text-sm font-medium text-slate-200 mb-1.5">Legal Business Name <span class="text-amber-400">*</span></label>
+            <input
+              type="text"
+              id="businessName"
+              name="legal_business_name"
+              required
+              placeholder="e.g., Main Street Dental LLC"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="contactName" class="block text-sm font-medium text-slate-200 mb-1.5">Primary Contact Name <span class="text-amber-400">*</span></label>
+            <input
+              type="text"
+              id="contactName"
+              name="contact_name"
+              required
+              placeholder="Full name"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-slate-200 mb-1.5">Phone Number <span class="text-amber-400">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              required
+              placeholder="(555) 123-4567"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="streetAddress" class="block text-sm font-medium text-slate-200 mb-1.5">Primary Physical Business Address <span class="text-amber-400">*</span></label>
+            <input
+              type="text"
+              id="streetAddress"
+              name="street_address"
+              required
+              placeholder="Street address, City, ZIP"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="state" class="block text-sm font-medium text-slate-200 mb-1.5">U.S. State / Territory <span class="text-amber-400">*</span></label>
+            <select
+              id="state"
+              name="state_territory"
+              required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            >
+              <option value="">Select state or territory...</option>
+              <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option>
+              <option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option>
+              <option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option>
+              <option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option>
+              <option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option>
+              <option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option>
+              <option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option>
+              <option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option>
+              <option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option>
+              <option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option>
+              <option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option>
+              <option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option>
+              <option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option>
+              <option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option>
+              <option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option>
+              <option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option>
+              <option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
+              <option value="PR">Puerto Rico</option><option value="GU">Guam</option><option value="VI">U.S. Virgin Islands</option>
+              <option value="AS">American Samoa</option><option value="MP">Northern Mariana Islands</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="website" class="block text-sm font-medium text-slate-200 mb-1.5">Business Website URL <span class="text-amber-400">*</span></label>
+            <input
+              type="url"
+              id="website"
+              name="website_url"
+              required
+              placeholder="https://yourbusiness.com"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3 pt-2 cursor-pointer">
+          <input type="checkbox" name="single_entity_confirmed" required class="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-950 text-amber-500 focus:ring-amber-500" />
+          <span class="text-xs text-slate-300 leading-relaxed">
+            I confirm this license is for a <strong class="text-white">single, independently operating business entity</strong> (one EIN/primary domain) and will not be pooled, resold, sublicensed, or used across franchises or multiple client brands. <span class="text-amber-400">*</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- SECTION 3: Domain & AWS SES Setup -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">3. Domain, DNS &amp; Amazon SES Setup</h2>
+          <p class="text-xs text-slate-400 mt-1">We use this information to prepare your SPF, DKIM, DMARC, and sending engine.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="sendingDomain" class="block text-sm font-medium text-slate-200 mb-1.5">Sending Domain <span class="text-amber-400">*</span></label>
+            <input
+              type="text"
+              id="sendingDomain"
+              name="sending_domain"
+              required
+              placeholder="yourbusiness.com"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="dnsHost" class="block text-sm font-medium text-slate-200 mb-1.5">Where Is Your DNS Hosted? <span class="text-amber-400">*</span></label>
+            <select
+              id="dnsHost"
+              name="dns_host"
+              required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            >
+              <option value="">Select DNS provider...</option>
+              <option value="Namecheap">Namecheap</option>
+              <option value="GoDaddy">GoDaddy</option>
+              <option value="Cloudflare">Cloudflare</option>
+              <option value="Squarespace / Google Domains">Squarespace / Google Domains</option>
+              <option value="Other / Not Sure">Other / Not Sure</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fromName" class="block text-sm font-medium text-slate-200 mb-1.5">Desired "From" Name <span class="text-amber-400">*</span></label>
+            <input
+              type="text"
+              id="fromName"
+              name="from_name"
+              required
+              placeholder="e.g., Jane at Main Street Dental"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="replyTo" class="block text-sm font-medium text-slate-200 mb-1.5">Reply-To Email Address <span class="text-amber-400">*</span></label>
+            <input
+              type="email"
+              id="replyTo"
+              name="reply_to_email"
+              required
+              placeholder="hello@yourbusiness.com"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="sesStatus" class="block text-sm font-medium text-slate-200 mb-1.5">Amazon SES / AWS Account Status <span class="text-amber-400">*</span></label>
+            <select
+              id="sesStatus"
+              name="ses_status"
+              required
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+            >
+              <option value="">Select current status...</option>
+              <option value="need_aws">I do not have an AWS account yet</option>
+              <option value="in_sandbox">I have an AWS account (still in SES sandbox)</option>
+              <option value="production_approved">I already have AWS SES production access</option>
+              <option value="local_addon_interest">Local Tier ($297): Interested in optional done-with-you SES sandbox add-on</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: List Cleaning & Consent -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">4. Initial List Cleaning &amp; Consent</h2>
+          <p class="text-xs text-slate-400 mt-1">Included DeBounce cleaning covers up to 2,500 contacts (Local Tier) or 10,000 contacts (Unlimited Tier).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="contactCount" class="block text-sm font-medium text-slate-200 mb-1.5">Estimated Contact Count <span class="text-amber-400">*</span></label>
+            <input
+              type="number"
+              id="contactCount"
+              name="estimated_contacts"
+              min="0"
+              required
+              placeholder="e.g., 1800"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label for="csvFile" class="block text-sm font-medium text-slate-200 mb-1.5">Upload Contact List (.csv) — Optional</label>
+            <input
+              type="file"
+              id="csvFile"
+              name="contact_csv"
+              accept=".csv,text/csv"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">You can also email your CSV later to support@sunbeltaiservices.com.</p>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3 pt-2 cursor-pointer">
+          <input type="checkbox" name="can_spam_confirmed" required class="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-950 text-amber-500 focus:ring-amber-500" />
+          <span class="text-xs text-slate-300 leading-relaxed">
+            I confirm my contact list consists of <strong class="text-white">opted-in contacts</strong> and complies with CAN-SPAM and the <a href="/terms.html" target="_blank" class="text-amber-400 hover:underline">Terms of Service</a> (no purchased, rented, or scraped lists). <span class="text-amber-400">*</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- SECTION 5: Onboarding Handoff -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">5. Quick DNS Check &amp; Notes</h2>
+          <p class="text-xs text-slate-400 mt-1">Let us know the best time to run your 5-minute DNS verification check.</p>
+        </div>
+
+        <div>
+          <label for="contactWindow" class="block text-sm font-medium text-slate-200 mb-1.5">Preferred Time Window (with Time Zone)</label>
+          <input
+            type="text"
+            id="contactWindow"
+            name="preferred_window"
+            placeholder="e.g., Weekdays 9 AM – 12 PM Central"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+          />
+        </div>
+
+        <div>
+          <label for="notes" class="block text-sm font-medium text-slate-200 mb-1.5">Anything Else We Should Know?</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Current email platform (e.g., Mailchimp, Constant Contact), special DNS notes, or questions..."
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="text-center space-y-3">
+        <button
+          type="submit"
+          class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base px-10 py-4 rounded-xl shadow-lg shadow-amber-500/20 transition"
+        >
+          Submit Onboarding Intake
+        </button>
+        <p class="text-xs text-slate-500">
+          By submitting, you agree to our <a href="/terms.html" class="text-slate-400 hover:underline">Terms of Service</a> and <a href="/privacy.html" class="text-slate-400 hover:underline">Privacy Policy</a>.
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-400">
+    <p>Sunbelt AI Services LLC • <a href="mailto:support@sunbeltaiservices.com" class="text-amber-400 hover:underline">support@sunbeltaiservices.com</a></p>
+    <div class="mt-2 flex items-center justify-center gap-4">
+      <a href="/terms.html" class="hover:text-white">Terms of Service</a>
+      <span>•</span>
+      <a href="/privacy.html" class="hover:text-white">Privacy Policy</a>
+      <span>•</span>
+      <a href="/refund.html" class="hover:text-white">Refund Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('intakeForm');
+    const confirmationBox = document.getElementById('confirmationBox');
+
+    form.addEventListener('submit', async function (e) {
+      const action = form.getAttribute('action');
+
+      // If endpoint is not configured yet, show confirmation locally so you can test the UI
+      if (!action || action === 'YOUR_FORM_ENDPOINT') {
+        e.preventDefault();
+        form.classList.add('hidden');
+        confirmationBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      e.preventDefault();
+      try {
+        const response = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          form.classList.add('hidden');
+          confirmationBox.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          alert('There was a problem submitting your form. Please email support@sunbeltaiservices.com.');
+        }
+      } catch (err) {
+        alert('Network error submitting your form. Please email support@sunbeltaiservices.com.');
+      }
+    });
+  </script>
+</body>
+</html>
